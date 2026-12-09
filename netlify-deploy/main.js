@@ -503,7 +503,7 @@ $('#fName').addEventListener('input', e => { e.target.removeAttribute('aria-inva
 form.addEventListener('submit', e => {
   e.preventDefault();
   const n = $('#fName'), name = n.value.trim();
-  if (!name) { n.setAttribute('aria-invalid', 'true'); $('#err').textContent = 'Masanı kimin adına yazaq? Adınızı əlavə edin.'; n.focus(); return; }
+  if (!name) { n.setAttribute('aria-invalid', 'true'); $('#err').textContent = 'Masanı kimin adına yazaq? Adınızı əlavə edin.'; n.classList.remove('nudge'); void n.offsetWidth; n.classList.add('nudge'); n.focus(); return; }
   form.classList.remove('stamped'); void form.offsetWidth; form.classList.add('stamped');
   $('#err').textContent = 'Nümunədir: masa ayrılmadı, kafeyə heç nə göndərilmədi.';
 });
@@ -526,7 +526,7 @@ foot.addEventListener('pointerleave', () => { fm.has = false; });
 gsap.ticker.add(() => {
   if (!FG.on) return;
   const now = performance.now(), { w, h, dpr } = FG;
-  if (!fm.has) { fm.tx = .5 + Math.sin(now * .0004) * .32; fm.ty = .42 + Math.cos(now * .0005) * .22; }
+  if (!fm.has) { fm.tx = still ? .5 : .5 + Math.sin(now * .0004) * .32; fm.ty = still ? .42 : .42 + Math.cos(now * .0005) * .22; }
   fm.x += (fm.tx - fm.x) * .08; fm.y += (fm.ty - fm.y) * .08;
   const mx = fm.x * w, my = fm.y * h, sg = Math.min(w, h) * .3, gs = 46;
   const warp = (x, y) => { const dx = x - mx, dy = y - my, f = Math.exp(-(dx * dx + dy * dy) / (sg * sg)); return [x + dx * f * .6, y + dy * f * .6, f]; };
@@ -741,8 +741,6 @@ gsap.ticker.add(() => { const n = Math.round(K); if (n !== lastStage) { lastStag
 
 /* ───────── CİLALAMA: görünmə, maqnit düymələr, kursor ───────── */
 if (!still) {
-  gsap.utils.toArray('.menu header p, .wall header p, .masa-l p, .foot-in .cols > *, .kolaj-note, .menu-all').forEach(el =>
-    gsap.from(el, { y: 28, opacity: 0, duration: .9, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%' } }));
   ScrollTrigger.batch('.rec', { start: 'top 88%', onEnter: b => gsap.from(b, { y: 60, rotate: () => (Math.random() - .5) * 6, opacity: 0, duration: .9, stagger: .08, ease: 'power3.out' }) });
 }
 const fine = matchMedia('(pointer:fine)').matches;

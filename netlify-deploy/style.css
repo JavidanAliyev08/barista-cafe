@@ -270,6 +270,7 @@ dialog.ask:focus{outline:none}
 /* empty name: the field nudges sideways once, the message settles in under it */
 .rc-line input.nudge{animation:nudge .32s cubic-bezier(.16,1,.3,1)}
 @keyframes nudge{20%{transform:translateX(-5px)}45%{transform:translateX(4px)}70%{transform:translateX(-2px)}}
+.err.ok{color:var(--esp);font-weight:600;line-height:1.45}
 .err:not(:empty){animation:errin .22s cubic-bezier(.16,1,.3,1)}
 @keyframes errin{from{opacity:0;transform:translateY(-3px)}}
 @media (prefers-reduced-motion:reduce){.rc-line input.nudge{animation:none}.err:not(:empty){animation-name:fadein}@keyframes fadein{from{opacity:0}}}

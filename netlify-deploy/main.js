@@ -499,13 +499,18 @@ fC.addEventListener('change', recalc);
 $$('.step button').forEach(b => b.addEventListener('click', () => { fN.value = clamp(+fN.value + +b.dataset.d, 1, 20); recalc(); }));
 $('#rcNo').value = '#' + String(baku().getUTCDate()).padStart(2, '0') + String(Date.now() / 1e3 % 1e3 | 0).padStart(3, '0');
 $('#barcode').innerHTML = (() => { let x = 0, s = ''; while (x < 296) { const w = 1 + (rnd() * 4 | 0); if (rnd() > .35) s += `<rect x="${x}" width="${w}" height="50"/>`; x += w + 1 + (rnd() * 2 | 0); } return s; })();
-$('#fName').addEventListener('input', e => { e.target.removeAttribute('aria-invalid'); $('#err').textContent = ''; });
+$('#fName').addEventListener('input', e => { e.target.removeAttribute('aria-invalid'); $('#err').textContent = ''; $('#err').classList.remove('ok'); });
 form.addEventListener('submit', e => {
   e.preventDefault();
   const n = $('#fName'), name = n.value.trim();
-  if (!name) { n.setAttribute('aria-invalid', 'true'); $('#err').textContent = 'Masanı kimin adına yazaq? Adınızı əlavə edin.'; n.classList.remove('nudge'); void n.offsetWidth; n.classList.add('nudge'); n.focus(); return; }
+  if (!name) { $('#err').classList.remove('ok'); n.setAttribute('aria-invalid', 'true'); $('#err').textContent = 'Masanı kimin adına yazaq? Adınızı əlavə edin.'; n.classList.remove('nudge'); void n.offsetWidth; n.classList.add('nudge'); n.focus(); return; }
   form.classList.remove('stamped'); void form.offsetWidth; form.classList.add('stamped');
-  $('#err').textContent = 'Nümunədir: masa ayrılmadı, kafeyə heç nə göndərilmədi.';
+  // çek sifarişi öz dilində geri oxuyur: ad, nəfər, vaxt, yer, kofe
+  const seat = $('#fSeat').value, cof = fC.value, err = $('#err');
+  const date = fD.selectedOptions[0].text.replace(/,.*/, '');
+  err.textContent = `${name}, ${fN.value} nəfər · ${date}, ${fT.value}${seat === 'Fərqi yoxdur' ? '' : ', ' + seat.toLowerCase()}.${cof ? ` ${fN.value} ${cof} masada gözləyəcək.` : ''} Nümunədir: masa ayrılmadı, kafeyə heç nə getmədi.`;
+  err.classList.add('ok');
+  if (!still) err.animate([{ opacity: 0, transform: 'translateY(-3px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.16,1,.3,1)' });
 });
 // çek printerdən çıxır
 if (!still) gsap.fromTo(form, { clipPath: 'inset(0 0 100% 0)', y: -40 }, { clipPath: 'inset(0 0 0% 0)', y: 0, duration: 1.8, ease: 'steps(22)', clearProps: 'clipPath',

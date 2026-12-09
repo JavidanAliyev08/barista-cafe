@@ -166,7 +166,7 @@ p{text-wrap:pretty}
 @media (max-width:900px){.cof-emo{font-size:22vh}}
 .pic-b:focus-visible{outline:2px solid var(--qirmizi);outline-offset:-2px}
 
-/* Coffee kartı: maye axını */
+/* Kofe kartı: maye axını */
 .cof-art{position:relative;grid-column:1;overflow:hidden;display:grid;place-items:center;min-height:min(78vh,620px);padding:48px 10%;background:radial-gradient(70% 55% at 50% 30%,#fff 0,var(--krem) 70%)}
 .cof-art img{position:relative;z-index:3;display:block;width:auto;height:min(52vh,420px);max-width:100%;object-fit:contain;filter:drop-shadow(0 26px 22px rgba(0,0,0,.35))}
 .cof-stream{position:absolute;z-index:2;left:50%;top:0;width:18px;height:100%;margin-left:-9px;border-radius:0 0 9px 9px;background:linear-gradient(90deg,var(--liq),color-mix(in srgb,var(--liq),#fff 30%) 45%,var(--liq));transform:scaleY(0)}
@@ -328,7 +328,7 @@ dialog.ask:focus{outline:none}
 .ask-art img{display:block;width:auto;height:min(58vh,460px);max-width:100%;object-fit:contain;filter:drop-shadow(0 24px 22px rgba(0,0,0,.35))}
 @media (max-width:600px){.ask-art img{height:34vh}}
 
-/* COFFEE DİVARI: grid collage */
+/* KOFE DİVARI: grid collage */
 .kolaj{height:300vh;background:var(--krem);color:var(--esp)}
 .kolaj-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;padding:clamp(84px,11svh,120px) var(--pad) clamp(18px,3svh,32px);background:radial-gradient(70% 60% at 50% 55%,#FBF6EE 0,var(--krem) 100%)}
 .kolaj-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px 48px;flex-wrap:wrap;margin-bottom:clamp(14px,2.4svh,28px)}
@@ -589,7 +589,7 @@ html.night .kolaj-pin::after,html.night .spi-pin::after{content:"";position:abso
 @keyframes twinkle{to{opacity:.25}}
 @media (prefers-reduced-motion:reduce){html.night .kolaj-pin::after,html.night .spi-pin::after{animation:none}.nt-toast{animation:none}}
 
-/* LATTE ART: süd tökmə sekansı (coffee kartı) */
+/* LATTE ART: süd tökmə sekansı (kofe kartı) */
 .lt-tog{position:absolute;z-index:8;top:16px;left:16px;min-height:40px;padding:0 16px 0 38px;border:0;border-radius:99px;background:var(--esp);color:var(--krem);font:650 14px/1 "Onest",sans-serif;cursor:pointer;box-shadow:0 10px 24px -12px #000a;transition:background .2s,transform .2s}
 .lt-tog::before{content:"";position:absolute;left:14px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:radial-gradient(circle at 50% 60%,#FFF9F0 0 30%,#A9622F 32%)}
 .lt-tog:hover{background:var(--qirmizi)}.lt-tog:active{transform:scale(.95)}

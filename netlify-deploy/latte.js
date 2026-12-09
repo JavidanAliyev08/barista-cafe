@@ -1,4 +1,4 @@
-// Coffee kartı: süd tökərək latte art (rozetta). Sürüşdürmə / sürükləmə ilə idarə olunur.
+// Kofe kartı: süd tökərək latte art (rozetta). Sürüşdürmə / sürükləmə ilə idarə olunur.
 (() => {
 const cof = document.getElementById('cof'), art = document.getElementById('cofArt'), img = document.getElementById('cofImg');
 if (!cof || !art || !img || !window.BC) return;
@@ -220,7 +220,7 @@ box.addEventListener('pointerup', () => { drag = null; }); box.addEventListener(
 tog.addEventListener('keydown', e => { if (!on) return; const d = { ArrowDown: .08, ArrowUp: -.08 }[e.key]; if (d) { e.preventDefault(); e.stopPropagation(); nudge(d); } });
 addEventListener('resize', () => { if (on) size(); });
 
-// hansı coffee açıqdır: şəkil yolundan oxunur; südlü coffeelərdə düymə görünür
+// hansı kofe açıqdır: şəkil yolundan oxunur; südlü kofelərdə düymə görünür
 const sync = () => {
   const m = /kofe-(\w+)\.webp/.exec(img.getAttribute('src') || ''), k = m && !img.hidden && BC.kofe[m[1]];
   const ok = !!k && k[5] >= 2 && !/^Buzlu/.test(k[2]);

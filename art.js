@@ -73,7 +73,7 @@ const facade = () => {
   <rect x="250" y="110" width="1100" height="662" fill="${ink}"/>
   <rect x="262" y="122" width="1076" height="112" fill="#0E0A08"/>
   <text x="800" y="196" text-anchor="middle" font-family="Yellowtail, cursive" font-size="84" fill="${krem}">Barista <tspan fill="#C8102E">&amp;</tspan> Chef</text>
-  <text x="800" y="224" text-anchor="middle" font-family="Onest, sans-serif" font-weight="600" font-size="14" letter-spacing="9" fill="#E2A86B">COFFEE · KITCHEN · NEW YORK STYLE</text>`;
+  <text x="800" y="224" text-anchor="middle" font-family="Onest, sans-serif" font-weight="600" font-size="14" letter-spacing="9" fill="#E2A86B">KOFE · KITCHEN · NEW YORK STYLE</text>`;
   for (const x of [420, 800, 1180]) s += `<ellipse cx="${x}" cy="170" rx="120" ry="70" fill="url(#gGlow)" opacity=".35"/><path d="M${x} 70V92Q${x} 100 ${x + 12} 100" fill="none" stroke="${ink}" stroke-width="5"/><path d="M${x - 2} 96l28 0-6 14h-16z" fill="${ink}"/>`;
   // tente
   for (let i = 0, x = 262; x < 1338; i++, x += 56) {

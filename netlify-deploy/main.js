@@ -106,7 +106,7 @@ const SHAPES = [
   (c, S) => {                                   // fincan: real fotodan nöqtələr
     const r = heroCup.naturalHeight / heroCup.naturalWidth; c.drawImage(heroCup, 0, (S - S * r) / 2, S, S * r);
   },
-  (c, S) => {                                   // coffee dəni
+  (c, S) => {                                   // kofe dəni
     c.save(); c.translate(S / 2, S / 2); c.rotate(-.5);
     c.fillStyle = PAL[2]; c.beginPath(); c.ellipse(0, 0, S * .3, S * .42, 0, 0, 7); c.fill();
     c.fillStyle = PAL[1]; c.beginPath(); c.ellipse(-S * .13, -S * .14, S * .07, S * .16, .2, 0, 7); c.fill();
@@ -297,7 +297,7 @@ shelf.addEventListener('keydown', e => {
   if (s && i >= 0) { e.preventDefault(); pick((i + s + tb.length) % tb.length, true); }
 });
 
-/* ───────── Coffee kartı: maye axını ilə açılan pəncərə ───────── */
+/* ───────── Kofe kartı: maye axını ilə açılan pəncərə ───────── */
 const cof = $('#cof'), cofArt = $('#cofArt'), cofImg = $('#cofImg'), cofEmo = $('#cofEmo'), cofGo = $('#cofGo');
 // dialoq açılanda: klaviaturada düyməyə fokus, toxunuşda dialoqun özünə; hər iki halda kart yuxarıdan (şəkildən) başlayır
 const KBD = matchMedia('(hover:hover) and (pointer:fine)');
@@ -321,7 +321,7 @@ const openCof = (items, k) => {
   cofArt.style.setProperty('--liq', liq); cofArt.style.setProperty('--foam', foam);
   cofEmo.hidden = true; cofImg.hidden = false; cofArt.classList.remove('photo'); mood(temp);
   cofImg.src = `assets/img/kofe-${im}.webp`; cofImg.alt = n;
-  $('#cofK').textContent = `Coffee · ${String(+b.dataset.k + 1).padStart(2, '0')} / ${items.length}`;
+  $('#cofK').textContent = `Kofe · ${String(+b.dataset.k + 1).padStart(2, '0')} / ${items.length}`;
   $('#cofT').textContent = n; $('#cofD').textContent = about;
   $('#cofS').innerHTML = [['Həcm', `~${ml} ml`], ['Kofein', `~${mg} mq`], ['Necə', temp], ['Qab', cup]].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
   $('#cofP').innerHTML = [['Güc', pw], ['Süd', milk], ['Şirinlik', sw]].map(([k, v]) => `<div><span>${k}</span><i role="img" aria-label="${k}: 5-dən ${v}"><b style="--v:${v / 5}"></b></i></div>`).join('');
@@ -331,7 +331,7 @@ const openCof = (items, k) => {
   if (!cof.open) cof.showModal();
   pour(); dlgTop(cof, cofGo);
 };
-// coffee olmayan ad: kkal, porsiya, protein və qrupun göstəriciləri
+// kofe olmayan ad: kkal, porsiya, protein və qrupun göstəriciləri
 const food = (items, k) => {
   const [n, d, c] = items[k], cat = BC.menu.find(([, l]) => l === items)?.[0] ?? BC.menu[book][0];
   const [bars, liq, foam, about] = BC.qrup[cat] || BC.qrup['Şefdən yeni'];
@@ -541,9 +541,9 @@ gsap.ticker.add(() => {
 });
 addEventListener('resize', () => { sample(); if (FG.on) sizeGrid(); ScrollTrigger.refresh(); });
 
-/* ───────── COFFEE DİVARI: grid collage ─────────
+/* ───────── KOFE DİVARI: grid collage ─────────
    Polaroid kartlar mərkəzdə səpələnmiş yığın kimi başlayır, scroll ilə 4×3 şəbəkəyə oturur. */
-const KOFE = BC.menu.find(([n]) => n === 'Coffee')[1].filter(x => x[3]);
+const KOFE = BC.menu.find(([n]) => n === 'Kofe')[1].filter(x => x[3]);
 const kGrid = $('#kolajGrid'), kSec = $('#kolaj');
 kGrid.innerHTML = KOFE.map(([n, , c, im], i) => `<button type="button" class="pol" data-k="${i}" style="--liq:${BC.kofe[im][7]};--foam:${BC.kofe[im][8]}" aria-label="${n}, ${c} ₼: ətraflı" data-cur="Bax"><span class="pol-ph"><img src="assets/img/kofe-${im}.webp" alt="" loading="lazy" decoding="async" draggable="false"></span><span class="pol-c"><b>${n}</b><em>${c} ₼</em></span></button>`).join('');
 const pols = $$('.pol', kGrid);
@@ -793,14 +793,14 @@ const qzStep = back => {
     qzImg.hidden = true; qzCup.hidden = false;
     return qzSwap(`<p class="ask-k">Sual ${i + 1} / ${QZ.length}</p><div class="qz-dots">${QZ.map((_, j) => `<i class="${j < i ? 'on' : j === i ? 'now' : ''}"></i>`).join('')}</div><h2 id="qzT">${q}</h2><div class="qz-o">${opts.map(([t, , e], j) => `<button type="button" class="qz-b" data-j="${j}"><span class="qz-e">${e}</span>${t}<kbd>${j + 1}</kbd></button>`).join('')}</div>${i ? '<button type="button" class="qz-back" data-back>← Geri</button>' : '<p class="ask-n">Nümunədir, kafeyə heç nə göndərilmir.</p>'}`, back);
   }
-  // nəticə: ən yaxın coffee
+  // nəticə: ən yaxın kofe
   const [pw, milk, hot, sw] = qa;
   const rank = KOFE.map((it, k) => { const c = BC.kofe[it[3]], ok = hot === 'h' ? /İsti/.test(c[2]) : /Buzlu|buzlu|soyuq|Soyuq/.test(c[2]); return [k, Math.abs(c[4] - pw) + Math.abs(c[5] - milk) + Math.abs(c[6] - sw) + (ok ? 0 : 5)]; }).sort((a, b) => a[1] - b[1]);
   const [k0, d0] = rank[0], [n, , c, im] = KOFE[k0], kc = BC.kofe[im], pct = Math.max(52, Math.round(100 - d0 * 7));
   qzArt.style.setProperty('--q', kc[7]); qzArt.style.setProperty('--q2', kc[8]); qzArt.style.setProperty('--lv', '.5');
   qzCup.hidden = true; qzImg.hidden = false; qzImg.src = `assets/img/kofe-${im}.webp`; qzImg.alt = n;
   if (!still) gsap.fromTo(qzImg, { y: 80, opacity: 0, scale: .85, rotate: -8 }, { y: 0, opacity: 1, scale: 1, rotate: 0, duration: 1.1, delay: .25, ease: 'back.out(1.7)' });
-  qzSwap(`<p class="ask-k">Sənin coffeen</p><h2 id="qzT">${n}</h2><p class="qz-pct"><b data-n="${pct}">${pct}</b>% uyğun</p><p class="cof-d">${kc[9]}</p><p class="qz-also">Bunlar da yaxındır:</p><div class="qz-o qz-alt">${rank.slice(1, 3).map(([k]) => `<button type="button" class="qz-b" data-k="${k}"><img src="assets/img/kofe-${KOFE[k][3]}.webp" alt="">${KOFE[k][0]}</button>`).join('')}</div><p class="ask-sum">Qiymət <output>${c} ₼</output></p><button class="btn" type="button" id="qzGo" data-k="${k0}">Kartını aç</button><button type="button" class="qz-back" data-re>↺ Yenidən</button>`, back);
+  qzSwap(`<p class="ask-k">Sənin kofen</p><h2 id="qzT">${n}</h2><p class="qz-pct"><b data-n="${pct}">${pct}</b>% uyğun</p><p class="cof-d">${kc[9]}</p><p class="qz-also">Bunlar da yaxındır:</p><div class="qz-o qz-alt">${rank.slice(1, 3).map(([k]) => `<button type="button" class="qz-b" data-k="${k}"><img src="assets/img/kofe-${KOFE[k][3]}.webp" alt="">${KOFE[k][0]}</button>`).join('')}</div><p class="ask-sum">Qiymət <output>${c} ₼</output></p><button class="btn" type="button" id="qzGo" data-k="${k0}">Kartını aç</button><button type="button" class="qz-back" data-re>↺ Yenidən</button>`, back);
   if (!still) { const b = { v: 0 }; gsap.to(b, { v: pct, duration: 1.3, delay: .5, ease: 'power2.out', onUpdate: () => { const el = qzF.querySelector('.qz-pct b'); if (el) el.textContent = Math.round(b.v); } }); }
 };
 const qzOpen = () => { qa = []; qzF.innerHTML = ''; qzArt.classList.add('qz-reset'); qzMix(); qzArt.offsetWidth; qzArt.classList.remove('qz-reset'); quiz.showModal(); qzStep(); dlgTop(quiz); };
@@ -839,7 +839,7 @@ try { if (root.classList.contains('night') && !localStorage.getItem('bc-night'))
   setTimeout(() => $('.nt-toast')?.remove(), 4200);
 } } catch (e) {}
 
-/* Scroll göstəricisi: yuxarıda coffee dənli zolaq */
+/* Scroll göstəricisi: yuxarıda kofe dənli zolaq */
 if (!still) {
   document.body.insertAdjacentHTML('beforeend', '<div class="sbar" aria-hidden="true"><b></b><i></i></div>');
   const sbar = $('.sbar');

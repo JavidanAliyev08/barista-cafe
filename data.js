@@ -100,7 +100,7 @@ window.BC = {
   // kofe kartı: [ml, kofein mq, temperatur, qab, güc 0-5, süd 0-5, şirinlik 0-5, maye rəngi, köpük rəngi, haqqında]
   kofe: {
     espresso: [30, 65, "İsti", "Demitas fincan", 5, 0, 0, "#5A2E15", "#C98A4B", "Təzə üyüdülmüş dəndən 25–30 saniyəyə çəkilən qatı kofe. Üstündəki fındıqı krema dənin təzə olduğunu göstərir."],
-    americano: [200, 130, "İsti", "Fincan", 4, 0, 0, "#3B1E0F", "#8A5530", "İkiqat espressonun üstünə isti su əlavə olunur. Dad yumşalır, aroma qalır, uzun içilir."],
+    americano: [200, 130, "İsti", "Fincan", 4, 0, 0, "#3B1E0F", "#8A5530", "İkiqat espressonun üstünə isti su əlavə olunur. Dad yumşalır, aroma qalır; uzun içilən kofedir."],
     cappuccino: [180, 130, "İsti", "Fincan", 3, 3, 1, "#B9895E", "#F4E8D8", "Espresso, buxarda qızdırılmış süd və qalın köpük. Üstündə latte art, kənarında bir az kakao."],
     flatwhite: [160, 130, "İsti", "Kiçik fincan", 4, 2, 0, "#A0703F", "#EBD9C0", "İkiqat espresso üzərinə nazik, parlaq mikroköpük. Süd var, amma kofenin dadı öndədir."],
     latte: [300, 65, "İsti", "Hündür stəkan", 2, 5, 1, "#CDA77E", "#F6EBDD", "Çox süd, az köpük. Yumşaq, yavaş içilən kofe; qatlar stəkanda görünür."],
@@ -110,7 +110,7 @@ window.BC = {
     tonik: [250, 65, "Buzlu", "Hayboll stəkan", 3, 0, 2, "#4A2614", "#E8EEF0", "Buz, tonik və üstündən yavaşca tökülən espresso. Acı, turş və köpüklü; yayın kofesi."],
     cheesecake: [350, 65, "Soyuq", "Hündür stəkan", 2, 4, 5, "#D9A85E", "#F7EAD3", "Çizkeyk mussu, süd və espresso; içində manqo, üstündə yulaf peçenyesi. İçməli desert."],
     bamblbi: [300, 65, "Buzlu", "Hündür stəkan", 3, 0, 3, "#F29A1F", "#3B1E0F", "Altda karamel, ortada portağal suyu, üstdə espresso. Qatlar qarışmadan verilir, qarışdırıb için."],
-    affogato: [120, 65, "İsti + soyuq", "Şüşə kasa", 4, 2, 4, "#6B3A1E", "#F6EEDC", "Bir top vanilli dondurma, üstünə isti espresso tökülür. Kofedir, yoxsa desert: ikisi də."]
+    affogato: [120, 65, "İsti + soyuq", "Şüşə kasa", 4, 2, 4, "#6B3A1E", "#F6EEDC", "Bir top vanilli dondurma, üstünə isti espresso tökülür. Həm kofedir, həm desert."]
   },
   // qida kartı (təxmini): qrup → [göstəricilər, maye rəngi, köpük rəngi, qeyd]
   qrup: {
@@ -118,7 +118,7 @@ window.BC = {
     "Səhər yeməyi": [["Doyumluluq", "Ədviyyat", "Yüngüllük"], "#E8A93A", "#FBEBC4", "Səhər yeməyi bütün gün verilir. Göstəricilər bir porsiya üçün təxminidir."],
     "Qəlyanaltı və şorba": [["Doyumluluq", "Ədviyyat", "Yüngüllük"], "#C2542D", "#F3D2B4", "Bölüşmək və ya isinmək üçün. Göstəricilər bir porsiya üçün təxminidir."],
     "Salat və boul": [["Doyumluluq", "Ədviyyat", "Yüngüllük"], "#6E9F3F", "#DDEBC2", "Təzə göyərti və tərəvəzlə. Göstəricilər bir porsiya üçün təxminidir."],
-    "Burger və isti": [["Doyumluluq", "Ədviyyat", "Yüngüllük"], "#7A3E1D", "#E9B872", "Ağır, isti, doyumlu. Göstəricilər bir porsiya üçün təxminidir."],
+    "Burger və isti": [["Doyumluluq", "Ədviyyat", "Yüngüllük"], "#7A3E1D", "#E9B872", "İsti verilən doyumlu yeməklər. Göstəricilər bir porsiya üçün təxminidir."],
     "Şirniyyat": [["Şirinlik", "Kremlilik", "Yüngüllük"], "#6B3A22", "#F2D7B6", "Kofenin yanına desert. Göstəricilər bir porsiya üçün təxminidir."],
     "Limonad və çay": [["Şirinlik", "Turşluq", "Təravət"], "#F2B31F", "#FFF3C4", "Evdə hazırlanan limonad və çay. Göstəricilər bir stəkan üçün təxminidir."]
   },

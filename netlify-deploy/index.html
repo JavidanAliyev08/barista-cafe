@@ -46,7 +46,10 @@
     <a href="#raf">Raf</a>
     <a href="#unvan">Ünvan</a>
   </nav>
+  <div class="nav-tools">
+    <button type="button" class="lang-t" id="langT" lang="en" aria-label="Switch to English" data-notr>EN</button>
   <button type="button" class="night-t" id="nightT" aria-pressed="false" aria-label="Gecə rejimi"><span class="nt-sun" aria-hidden="true"></span></button>
+  </div>
   <a class="btn btn-nav" href="#masa">Masa ayırt</a>
 </header>
 
@@ -251,7 +254,7 @@
       <div class="rc-line"><span>Nəfər</span><span class="step"><button type="button" data-d="-1" aria-label="Bir nəfər az">−</button><output id="fN" aria-live="polite">2</output><button type="button" data-d="1" aria-label="Bir nəfər çox">+</button></span></div>
       <div class="rc-line"><label for="fDate">Tarix</label><select id="fDate" name="date"></select></div>
       <div class="rc-line"><label for="fTime">Saat</label><select id="fTime" name="time"></select></div>
-      <div class="rc-line"><label for="fSeat">Yer</label><select id="fSeat" name="seat"><option>Fərqi yoxdur</option><option>Sakit yerdə</option><option>Baristaya yaxın</option></select></div>
+      <div class="rc-line"><label for="fSeat">Yer</label><select id="fSeat" name="seat"><option value="Fərqi yoxdur">Fərqi yoxdur</option><option value="Sakit yerdə">Sakit yerdə</option><option value="Baristaya yaxın">Baristaya yaxın</option></select></div>
       <div class="rc-line"><label for="fCoffee">Hər kəsə</label><select id="fCoffee" name="coffee"><option value="" data-price="0">Kofe sonra</option><option value="Cappuccino" data-price="6.5">Cappuccino 6.50</option><option value="Flat White" data-price="6.7">Flat White 6.70</option><option value="Grande Cappuccino" data-price="7.5">Grande Capp. 7.50</option><option value="Espresso Tonik" data-price="6">Espresso Tonik 6.00</option></select></div>
       <div class="rc-line rc-total"><span>Öncədən sifariş</span><output id="rcSum">0.00 ₼</output></div>
       <p class="rc-small">Xidmət haqqı 10% hesaba əlavə olunur.</p>
@@ -287,6 +290,7 @@
 <script src="assets/js/gsap.min.js"></script>
 <script src="assets/js/ScrollTrigger.min.js"></script>
 <script src="assets/js/lenis.min.js"></script>
+<script src="lang.js"></script>
 <script src="data.js"></script>
 <script src="art.js"></script>
 <script src="main.js"></script>

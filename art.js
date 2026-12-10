@@ -169,8 +169,9 @@ const smallCup = (x, y, s) =>`<g transform="translate(${x} ${y}) scale(${s}) tra
 const baku = () => {
   // Art-deco gecə posteri: Nyu-York eskizinin cütü. Tünd səma, qızılı xətlər, aypara, Xəzərdə qızılı ştrix.
   const R = rng(17), sea = 640, G = '#E2A86B', GL = '#FFD9A0', DK = '#170F1C';
-  const ARCH = `M236 ${sea + 6}C236 ${sea - 300} 300 ${sea - 400} 410 ${sea - 400}C520 ${sea - 400} 584 ${sea - 300} 584 ${sea + 6}C552 ${sea - 190} 506 ${sea - 296} 410 ${sea - 296}C314 ${sea - 296} 268 ${sea - 190} 236 ${sea + 6}Z`;
-  const TORCH = `M496 ${sea}L486 ${sea - 300}C478 ${sea - 380} 470 ${sea - 440} 474 ${sea - 486}L496 ${sea - 470}L506 ${sea - 492}L520 ${sea - 470}L542 ${sea - 486}C546 ${sea - 440} 538 ${sea - 380} 530 ${sea - 300}L520 ${sea}Z`;
+  // Crescent Hotel: dənizdən qalxan aypara; Crescent City: maili damlı iki qüllə
+  const ARCH = `M296 ${sea + 6}C292 ${sea - 190} 352 ${sea - 370} 478 ${sea - 452}C412 ${sea - 360} 372 ${sea - 200} 378 ${sea + 6}Z`;
+  const TW1 = `M548 ${sea}V${sea - 318}L612 ${sea - 368}V${sea}Z`, TW2 = `M628 ${sea}V${sea - 296}L684 ${sea - 262}V${sea}Z`;
   // fasad: nazik mərtəbə xətləri + təsadüfi yanan pəncərələr
   const facade = (x0, x1, y0, y1, step) => {
     let o = '';
@@ -192,7 +193,7 @@ const baku = () => {
       <radialGradient id="bqShore" cx=".5" cy="1" r=".6"><stop offset="0" stop-color="#FFB060" stop-opacity=".35"/><stop offset="1" stop-color="#FFB060" stop-opacity="0"/></radialGradient>
       <linearGradient id="reflFade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
       <mask id="reflMask" maskUnits="userSpaceOnUse" x="0" y="${sea}" width="1600" height="200"><rect y="${sea}" width="1600" height="200" fill="url(#reflFade)"/></mask>
-      <clipPath id="cresClip"><path d="${ARCH}"/></clipPath><clipPath id="torchClip"><path d="${TORCH}"/></clipPath>
+      <clipPath id="cresClip"><path d="${ARCH}"/></clipPath><clipPath id="tw1Clip"><path d="${TW1}"/></clipPath><clipPath id="tw2Clip"><path d="${TW2}"/></clipPath>
     </defs>
     <rect y="-2400" width="1600" height="${2400 + sea}" fill="url(#bqSky)"/>
     ${scatter(4, 140, R => { const x = R() * 1600, y = -900 + R() * 1400, r = .5 + R() * 1.1; return `<circle cx="${f(x)}" cy="${f(y)}" r="${f(r)}" fill="#FFE9C9" opacity="${f(.2 + R() * .6)}"/>`; })}
@@ -217,17 +218,16 @@ const baku = () => {
     s += `<path d="M${H[0]} ${H[1]}Q${H[2]} ${H[3]} ${H[4]} ${H[5]}V${sea}Z" fill="#1A0F1A"/><path d="M${H[0]} ${H[1]}Q${H[2]} ${H[3]} ${H[4]} ${H[5]}" fill="none" stroke="${G}" stroke-width="1" opacity=".35"/>
       ${scatter(20 + FL[k][0], 40, R => { const t = R(), x = H[0] + (H[4] - H[0]) * t; return `<rect x="${f(x)}" y="${f(hillY(H, x) + 6 + R() * 40)}" width="2" height="2" fill="${GL}" opacity="${f(.3 + R() * .5)}"/>`; })}</g>`;
   }
-  // Crescent City (məşəl), Crescent Place, Crescent Mall podiumu
-  s += `<path d="${TORCH}" fill="${DK}"/><g clip-path="url(#torchClip)">${facade(470, 546, sea - 492, sea, 11)}</g><path d="${TORCH}" fill="none" stroke="${G}" stroke-width="1.4" opacity=".7"/>
-    <rect x="584" y="${sea - 400}" width="64" height="400" fill="${DK}"/>${facade(584, 648, sea - 400, sea, 11)}<rect x="584" y="${sea - 400}" width="64" height="400" fill="none" stroke="${G}" stroke-width="1.4" opacity=".7"/>
-    <path d="M596 ${sea}V${sea - 46}Q700 ${sea - 66} 800 ${sea - 46}V${sea}Z" fill="${DK}"/><path d="M596 ${sea - 46}Q700 ${sea - 66} 800 ${sea - 46}" stroke="${G}" stroke-width="1.4" fill="none" opacity=".8"/>
-    <path d="M606 ${sea - 30}Q700 ${sea - 48} 790 ${sea - 30}" stroke="${GL}" stroke-width="3" fill="none" opacity=".75"/>
-    <text x="700" y="${sea - 12}" text-anchor="middle" font-family="Onest, sans-serif" font-size="11" letter-spacing="5" fill="${GL}" opacity=".9">CRESCENT MALL</text>`;
+  // Crescent City qüllələri və Crescent Mall podiumu
+  s += [[TW1, 'tw1Clip', 548, 612, 368], [TW2, 'tw2Clip', 628, 684, 296]].map(([d, c, x0, x1, h]) => `<path d="${d}" fill="${DK}"/><g clip-path="url(#${c})">${facade(x0, x1, sea - h, sea, 11)}</g><path d="${d}" fill="none" stroke="${G}" stroke-width="1.4" opacity=".75"/>`).join('') + `
+    <path d="M520 ${sea}V${sea - 50}Q670 ${sea - 70} 820 ${sea - 50}V${sea}Z" fill="${DK}"/><path d="M520 ${sea - 50}Q670 ${sea - 70} 820 ${sea - 50}" stroke="${G}" stroke-width="1.4" fill="none" opacity=".85"/>
+    <path d="M532 ${sea - 34}Q670 ${sea - 52} 808 ${sea - 34}" stroke="${GL}" stroke-width="2.5" fill="none" opacity=".7"/>
+    <text x="670" y="${sea - 13}" text-anchor="middle" font-family="Onest, sans-serif" font-size="11" letter-spacing="5" fill="${GL}" opacity=".9">CRESCENT MALL</text>`;
   // Xəzər
   s += `<rect y="${sea}" width="1600" height="1700" fill="url(#bqSea)"/>`;
   for (let i = 0; i < 260; i++) { const y = sea + 10 + (R() ** 1.6) * 820, x = R() * 1600, l = 14 + R() * 70 * (1 - (y - sea) / 1000); s += `<path d="M${f(x)} ${f(y)}h${f(l)}" stroke="${G}" stroke-width="1.1" opacity="${f(.08 + R() * .2)}"/>`; }
   s += `<g mask="url(#reflMask)"><path d="${ARCH}" fill="${G}" opacity=".14" transform="translate(0 ${2 * sea + 12}) scale(1 -1)"/></g>
-    <path d="${ARCH}" fill="${DK}"/><g clip-path="url(#cresClip)">${facade(230, 590, sea - 400, sea + 6, 10)}</g>
+    <path d="${ARCH}" fill="${DK}"/><g clip-path="url(#cresClip)">${facade(286, 482, sea - 456, sea + 6, 10)}</g>
     <path d="${ARCH}" fill="none" stroke="${G}" stroke-width="2" opacity=".95"/>
     <path d="M0 ${sea}H1600" stroke="${GL}" stroke-width="1.5" opacity=".7"/>`;
   for (let x = 24; x < 1600; x += 46) s += `<circle cx="${x}" cy="${sea - 4}" r="9" fill="url(#bqHalo)"/><circle cx="${x}" cy="${sea - 4}" r="1.8" fill="#FFE0A8"/>`;
